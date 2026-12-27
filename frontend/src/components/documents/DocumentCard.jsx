@@ -52,6 +52,7 @@ const fileStyles = {
 export default function DocumentCard({
   document,
   viewMode,
+  onPreview,
 }) {
   const category = getFileCategory(document.name)
   const style = fileStyles[category]
@@ -65,10 +66,30 @@ export default function DocumentCard({
     document.updatedAt
   ).toLocaleDateString('vi-VN')
 
+  function handleClick(event) {
+    // Nhấn đúp trên desktop; chạm một lần trên điện thoại,
+    // hoặc dùng Enter/Space khi điều hướng bằng bàn phím.
+    if (
+      event.detail === 0 ||
+      event.nativeEvent.pointerType === 'touch' ||
+      window.matchMedia('(pointer: coarse)').matches
+    ) {
+      onPreview(document)
+    }
+  }
+
+  const Card = document.deletedAt ? 'div' : 'button'
+  const previewProps = document.deletedAt ? {} : {
+    type: 'button',
+    'aria-label': `Mở xem trước ${document.name}`,
+    onClick: handleClick,
+    onDoubleClick: () => onPreview(document),
+  }
+
   if (viewMode === 'grid') {
     return (
-      <div className="
-        flex min-w-0 flex-col gap-3
+      <Card {...previewProps} className="
+        flex min-w-0 w-full flex-col gap-3 text-left
         rounded-lg border border-[var(--border)]
         bg-[var(--surface)] p-5
         hover:bg-[var(--surface-hover)]
@@ -79,31 +100,31 @@ export default function DocumentCard({
           style={{ color: style.color }}
         />
 
-        <p
+        <span
           title={document.name}
-          className="truncate font-medium"
+          className="w-full truncate font-medium"
         >
           {document.name}
-        </p>
+        </span>
 
-        <div className="
-          flex flex-wrap justify-between gap-2
+        <span className="
+          flex w-full flex-wrap justify-between gap-2
           text-sm text-[var(--text-secondary)]
         ">
           <span>{extension}</span>
           <span>{formatFileSize(document.size)}</span>
-        </div>
+        </span>
 
         <span className="text-xs text-[var(--text-secondary)]">
           {date}
         </span>
-      </div>
+      </Card>
     )
   }
 
   return (
-    <div className="
-      flex min-h-[64px] items-center gap-4
+    <Card {...previewProps} className="
+      flex min-h-[64px] w-full items-center gap-4 text-left
       border-b border-[var(--border)]
       px-4 py-3 last:border-b-0
       hover:bg-[var(--surface-hover)]
@@ -115,21 +136,21 @@ export default function DocumentCard({
         className="shrink-0"
       />
 
-      <div className="min-w-0 flex-1">
-        <p
+      <span className="min-w-0 flex-1">
+        <span
           title={document.name}
-          className="truncate font-medium"
+          className="block truncate font-medium"
         >
           {document.name}
-        </p>
+        </span>
 
-        <p className="
-          text-xs text-[var(--text-secondary)]
+        <span className="
+          block text-xs text-[var(--text-secondary)]
           sm:hidden
         ">
           {extension} · {formatFileSize(document.size)}
-        </p>
-      </div>
+        </span>
+      </span>
 
       <span className="
         hidden w-24 shrink-0 text-sm
@@ -153,6 +174,6 @@ export default function DocumentCard({
       </span>
 
       <span className="w-5 shrink-0" />
-    </div>
+    </Card>
   )
 }
