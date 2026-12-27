@@ -16,6 +16,9 @@ function PdfPage({ pdf, pageNumber, zoom, width, onReady }) {
     let active = true;
     let renderTask;
 
+    // Đánh dấu quá trình render mới đang được thực hiện.
+    canvas.dataset.renderState = "rendering";
+
     // Render vào canvas tạm để giữ nguyên trang đang hiển thị.
     const temporaryCanvas = document.createElement("canvas");
 
@@ -57,7 +60,7 @@ function PdfPage({ pdf, pageNumber, zoom, width, onReady }) {
 
         if (!active) return;
 
-        // Chỉ thay đổi canvas chính khi trang mới đã render xong.
+        // Chỉ cập nhật canvas chính khi trang mới render xong.
         canvas.width = temporaryCanvas.width;
         canvas.height = temporaryCanvas.height;
 
@@ -72,10 +75,19 @@ function PdfPage({ pdf, pageNumber, zoom, width, onReady }) {
 
         context.drawImage(temporaryCanvas, 0, 0);
 
+        // Ghi nhận thông số của nội dung đã render thành công.
+        // Các thông số này giúp kiểm thử phân biệt nội dung cũ
+        // với nội dung mới sau khi chuyển trang, zoom hoặc resize.
+        canvas.dataset.renderedPage = String(pageNumber);
+        canvas.dataset.renderedZoom = String(zoom);
+        canvas.dataset.renderedWidth = String(width);
+        canvas.dataset.renderState = "ready";
+
         setStatus("ready");
         notifyReady();
       } catch {
         if (active) {
+          canvas.dataset.renderState = "error";
           setStatus("error");
         }
       } finally {
@@ -200,6 +212,7 @@ export default function PdfPreview({ item, onReady }) {
 
       <div
         ref={ref}
+        data-testid="pdf-preview-viewport"
         style={{
           scrollbarGutter: "stable",
         }}
