@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Outlet,
   useLocation,
@@ -9,6 +9,7 @@ import {
 import Sidebar from './Sidebar'
 import Header from './Header'
 import { useTheme } from '../../hooks/useTheme'
+import { useSidebarPreferences } from '../../hooks/useSidebarPreferences'
 import { useDocuments } from '../../hooks/useDocuments'
 
 export default function MainLayout() {
@@ -16,11 +17,22 @@ export default function MainLayout() {
   const [search, setSearch] = useState('')
   const [uploadRequest, setUploadRequest] = useState(0)
 
-  const { theme, toggleTheme } = useTheme()
+  const { theme, themeMode, setThemeMode, toggleTheme } = useTheme()
+  const { sidebarCollapsed, toggleSidebar } = useSidebarPreferences()
   const documents = useDocuments()
 
   const location = useLocation()
   const navigate = useNavigate()
+
+  // Đóng ngăn menu khi chuyển lên kích thước desktop.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    function handleResize(event) {
+      if (event.matches) setSidebarOpen(false)
+    }
+    desktop.addEventListener('change', handleResize)
+    return () => desktop.removeEventListener('change', handleResize)
+  }, [])
 
   function requestUpload() {
     setSidebarOpen(false)
@@ -43,6 +55,7 @@ export default function MainLayout() {
     ">
       <Sidebar
         isOpen={sidebarOpen}
+        collapsed={sidebarCollapsed}
         onClose={() => setSidebarOpen(false)}
         onUpload={requestUpload}
       />
@@ -50,6 +63,10 @@ export default function MainLayout() {
       <div className="flex min-w-0 flex-1 flex-col">
         <Header
           theme={theme}
+          themeMode={themeMode}
+          sidebarOpen={sidebarOpen}
+          sidebarCollapsed={sidebarCollapsed}
+          onToggleSidebar={toggleSidebar}
           onToggleTheme={toggleTheme}
           onOpenMenu={() => setSidebarOpen(true)}
           search={search}
@@ -63,6 +80,9 @@ export default function MainLayout() {
               setSearch,
               uploadRequest,
               setUploadRequest,
+              theme,
+              themeMode,
+              setThemeMode,
               ...documents,
             }}
           />

@@ -14,7 +14,6 @@ import {
   Clock3,
   Star,
   Trash2,
-  Settings,
   ChevronRight,
   SearchX,
 } from "lucide-react";
@@ -69,12 +68,6 @@ const pageConfig = {
     description: "Quản lý các tài liệu đã xóa.",
     icon: Trash2,
     empty: "Thùng rác đang trống",
-  },
-  settings: {
-    title: "Cài đặt",
-    description: "Tùy chỉnh trải nghiệm EduDrive.",
-    icon: Settings,
-    empty: "Cài đặt hệ thống",
   },
 };
 
@@ -473,19 +466,17 @@ export default function DocumentsPage({ type = "documents" }) {
         </nav>
       )}
 
-      {type !== "settings" && (
-        <DocumentToolbar
-          canManage={canManage}
-          onCreateFolder={() => setShowCreateFolder(true)}
-          filter={filter}
-          onFilterChange={setFilter}
-          sortBy={sortBy}
-          onSortChange={setSortBy}
-          viewMode={viewMode}
-          onViewChange={setViewMode}
-          stats={stats}
-        />
-      )}
+      <DocumentToolbar
+        canManage={canManage}
+        onCreateFolder={() => setShowCreateFolder(true)}
+        filter={filter}
+        onFilterChange={setFilter}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+        viewMode={viewMode}
+        onViewChange={setViewMode}
+        stats={stats}
+      />
 
       {actionError && (
         <div
