@@ -39,3 +39,13 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Kết quả kiểm thử tự động
+test-results/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+coverage/
+
+# File nén mã nguồn tạm thời
+EduDrive-Frontend-Testing.zip
