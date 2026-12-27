@@ -316,6 +316,136 @@ export function useDocuments() {
     markAccessed(id)
   }
 
+
+  function getTrashItem(id) {
+    const item = items.find(
+      (entry) => entry.id === id && entry.deletedAt
+    )
+
+    if (!item) {
+      throw new Error(
+        'Không tìm thấy tài liệu trong thùng rác.'
+      )
+    }
+
+    return item
+  }
+
+  function moveToTrash(id) {
+    getItem(id)
+
+    const descendantIds = getDescendantIds(id)
+    const now = new Date().toISOString()
+
+    setItems((previous) =>
+      previous.map((item) => {
+        const shouldDelete =
+          item.id === id ||
+          descendantIds.has(item.id)
+
+        if (!shouldDelete || item.deletedAt) {
+          return item
+        }
+
+        return {
+          ...item,
+          deletedAt: now,
+          trashRootId: id,
+        }
+      })
+    )
+  }
+
+  function restoreItem(id) {
+    const item = getTrashItem(id)
+
+    if (item.trashRootId !== id) {
+      throw new Error(
+        'Vui lòng khôi phục thư mục chứa tài liệu này.'
+      )
+    }
+
+    let targetParentId = item.parentId
+
+    if (targetParentId !== null) {
+      const parent = items.find(
+        (entry) =>
+          entry.id === targetParentId &&
+          entry.type === 'folder' &&
+          entry.space === item.space &&
+          !entry.deletedAt
+      )
+
+      if (!parent) {
+        targetParentId = null
+      }
+    }
+
+    const duplicate = items.some(
+      (entry) =>
+        entry.id !== id &&
+        !entry.deletedAt &&
+        entry.parentId === targetParentId &&
+        entry.space === item.space &&
+        entry.name.toLowerCase() ===
+          item.name.toLowerCase()
+    )
+
+    if (duplicate) {
+      throw new Error(
+        'Vị trí khôi phục đã có tài liệu trùng tên. ' +
+        'Vui lòng đổi tên tài liệu đang tồn tại rồi thử lại.'
+      )
+    }
+
+    const now = new Date().toISOString()
+
+    setItems((previous) =>
+      previous.map((entry) => {
+        if (
+          entry.id !== id &&
+          entry.trashRootId !== id
+        ) {
+          return entry
+        }
+
+        return {
+          ...entry,
+          parentId:
+            entry.id === id
+              ? targetParentId
+              : entry.parentId,
+          deletedAt: null,
+          trashRootId: null,
+          updatedAt: now,
+        }
+      })
+    )
+  }
+
+  function permanentlyDeleteItem(id) {
+    getTrashItem(id)
+
+    const descendantIds = getDescendantIds(id)
+
+    setItems((previous) =>
+      previous.filter(
+        (item) =>
+          item.id !== id &&
+          !descendantIds.has(item.id)
+      )
+    )
+  }
+
+  function emptyTrash() {
+    setItems((previous) =>
+      previous.filter(
+        (item) => !item.deletedAt
+      )
+    )
+  }
+
+
   return {
     items,
     createFolder,
@@ -326,5 +456,11 @@ export function useDocuments() {
     markAccessed,
     downloadItem,
     getDescendantIds,
+    moveToTrash,
+    restoreItem,
+    permanentlyDeleteItem,
+    emptyTrash,
   }
 }
+
+

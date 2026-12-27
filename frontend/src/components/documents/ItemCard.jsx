@@ -1,5 +1,9 @@
 
-import { Ellipsis, Star } from 'lucide-react'
+import {
+  Ellipsis,
+  Star,
+  Trash2,
+} from 'lucide-react'
 
 import FolderCard from '../folders/FolderCard'
 import DocumentCard from './DocumentCard'
@@ -9,7 +13,11 @@ export default function ItemCard({
   viewMode,
   onOpen,
   onMenu,
+  originalPath,
 }) {
+  const isGrid = viewMode === 'grid'
+  const isDeleted = Boolean(item.deletedAt)
+
   function handleContextMenu(event) {
     event.preventDefault()
 
@@ -26,12 +34,10 @@ export default function ItemCard({
       event.currentTarget.getBoundingClientRect()
 
     onMenu(item, {
-      x: rect.right - 240,
+      x: rect.right - 260,
       y: rect.bottom + 4,
     })
   }
-
-  const isGrid = viewMode === 'grid'
 
   return (
     <div
@@ -47,6 +53,7 @@ export default function ItemCard({
       }
     >
       <div
+        inert={isDeleted}
         className={
           isGrid
             ? '[&>button]:w-full [&>button]:h-full'
@@ -67,7 +74,7 @@ export default function ItemCard({
         )}
       </div>
 
-      {item.favorite && (
+      {item.favorite && !isDeleted && (
         <Star
           size={17}
           aria-label="Đã yêu thích"
@@ -81,6 +88,41 @@ export default function ItemCard({
             }
           `}
         />
+      )}
+
+      {isDeleted && (
+        <div className={`
+          flex items-start gap-2
+          text-xs text-[var(--text-secondary)]
+          ${
+            isGrid
+              ? 'px-2 pb-3 pt-2'
+              : 'px-4 pb-3 pl-[60px]'
+          }
+        `}>
+          <Trash2
+            size={15}
+            className="mt-0.5 shrink-0"
+          />
+
+          <div className="min-w-0 space-y-1">
+            <p>
+              Đã xóa:{' '}
+              {new Date(
+                item.deletedAt
+              ).toLocaleString('vi-VN')}
+            </p>
+
+            {originalPath && (
+              <p
+                title={originalPath}
+                className="break-all"
+              >
+                Vị trí cũ: {originalPath}
+              </p>
+            )}
+          </div>
+        </div>
       )}
 
       <button
@@ -97,7 +139,7 @@ export default function ItemCard({
           ${
             isGrid
               ? 'right-3 top-3'
-              : 'right-2 top-1/2 -translate-y-1/2'
+              : 'right-2 top-[14px]'
           }
         `}
       >

@@ -1,4 +1,3 @@
-
 # EduDrive
 
 Ứng dụng quản lý và lưu trữ tài liệu trực tuyến dành cho sinh viên.
@@ -69,25 +68,25 @@ tích hợp backend đến triển khai sản phẩm.
 
 ### Frontend
 
-| Công nghệ | Mục đích |
-| --- | --- |
-| React | Xây dựng giao diện người dùng |
-| Vite | Môi trường phát triển và build ứng dụng |
-| Tailwind CSS | Thiết kế giao diện |
-| React Router | Điều hướng giữa các trang |
-| Lucide React | Hệ thống biểu tượng |
-| ESLint | Kiểm tra chất lượng mã nguồn |
-| Inter | Font chữ giao diện |
+| Công nghệ    | Mục đích                                |
+| ------------ | --------------------------------------- |
+| React        | Xây dựng giao diện người dùng           |
+| Vite         | Môi trường phát triển và build ứng dụng |
+| Tailwind CSS | Thiết kế giao diện                      |
+| React Router | Điều hướng giữa các trang               |
+| Lucide React | Hệ thống biểu tượng                     |
+| ESLint       | Kiểm tra chất lượng mã nguồn            |
+| Inter        | Font chữ giao diện                      |
 
 ### Backend và hạ tầng dự kiến
 
-| Công nghệ | Mục đích |
-| --- | --- |
-| Supabase PostgreSQL | Quản lý cơ sở dữ liệu |
-| Supabase Auth | Xác thực người dùng |
-| Cloudflare Workers | Xây dựng API xử lý nghiệp vụ |
-| Cloudflare R2 | Lưu trữ tài liệu |
-| Cloudflare Pages | Triển khai giao diện web |
+| Công nghệ           | Mục đích                     |
+| ------------------- | ---------------------------- |
+| Supabase PostgreSQL | Quản lý cơ sở dữ liệu        |
+| Supabase Auth       | Xác thực người dùng          |
+| Cloudflare Workers  | Xây dựng API xử lý nghiệp vụ |
+| Cloudflare R2       | Lưu trữ tài liệu             |
+| Cloudflare Pages    | Triển khai giao diện web     |
 
 ## 4. Cấu trúc dự án
 
@@ -147,33 +146,53 @@ http://localhost:5173
 
 ## 6. Tiến độ phát triển
 
-| Giai đoạn | Nội dung | Trạng thái |
-| --- | --- | --- |
-| 1 | Khởi tạo dự án và cấu hình môi trường | Hoàn thành |
-| 2 | Thiết kế giao diện tổng thể | Hoàn thành |
-| 3 | Xây dựng chức năng frontend | Đang thực hiện |
-| 4 | Xác thực và quản lý người dùng | Chưa thực hiện |
-| 5 | Xây dựng backend và cơ sở dữ liệu | Chưa thực hiện |
-| 6 | Tích hợp lưu trữ đám mây | Chưa thực hiện |
-| 7 | Kiểm thử và bảo mật hệ thống | Chưa thực hiện |
-| 8 | Triển khai và hoàn thiện sản phẩm | Chưa thực hiện |
+| Giai đoạn | Nội dung                              | Trạng thái     |
+| --------- | ------------------------------------- | -------------- |
+| 1         | Khởi tạo dự án và cấu hình môi trường | Hoàn thành     |
+| 2         | Thiết kế giao diện tổng thể           | Hoàn thành     |
+| 3         | Xây dựng chức năng frontend           | Đang thực hiện |
+| 4         | Xác thực và quản lý người dùng        | Chưa thực hiện |
+| 5         | Xây dựng backend và cơ sở dữ liệu     | Chưa thực hiện |
+| 6         | Tích hợp lưu trữ đám mây              | Chưa thực hiện |
+| 7         | Kiểm thử và bảo mật hệ thống          | Chưa thực hiện |
+| 8         | Triển khai và hoàn thiện sản phẩm     | Chưa thực hiện |
 
-## 7. Kết quả kiểm thử
+## 7. Kiểm thử phần mềm
 
-| Hạng mục | Số ca kiểm thử | Thành công |
-| --- | ---: | ---: |
-| Quản lý thư mục | 14 | 14 |
-| Tải tài liệu | 22 | 22 |
-| Hiển thị, tìm kiếm, lọc và sắp xếp | 32 | 32 |
-| Menu thao tác và quản lý tài liệu | 42 | 42 |
-| **Tổng cộng** | **110** | **110** |
+EduDrive sử dụng kiểm thử tự động để đảm bảo các chức năng hoạt động ổn định và hạn chế lỗi hồi quy trong quá trình phát triển.
 
-- Tỷ lệ thành công: 100%.
-- Số ca thất bại: 0.
-- Ngày kiểm thử: 26/12/2026.
+| Công cụ        | Mục đích                | Kết quả      |
+| -------------- | ----------------------- | ------------ |
+| Vitest         | Kiểm thử đơn vị         | 112/112 PASS |
+| Playwright     | Kiểm thử đầu cuối (E2E) | 59/59 PASS   |
+| ESLint         | Kiểm tra mã nguồn       | PASS         |
+| Vite           | Đóng gói ứng dụng       | PASS         |
+| GitHub Actions | Tích hợp liên tục (CI)  | PASS         |
 
-Kết quả trên được ghi nhận từ quá trình kiểm thử thủ công,
-kiểm tra mã nguồn và build ứng dụng trong quá trình phát triển.
+**Tổng số ca kiểm thử tự động: 171/171 PASS (100%).**
+
+### Chạy kiểm thử
+
+```bash
+cd frontend
+npm run test:all
+```
+
+### Các lệnh kiểm thử
+
+| Lệnh                | Công dụng               |
+| ------------------- | ----------------------- |
+| npm test            | Chạy Unit Test          |
+| npm run test:e2e    | Chạy E2E Test           |
+| npm run test:e2e:ui | Mở giao diện Playwright |
+| npm run test:report | Xem báo cáo kiểm thử    |
+| npm run test:all    | Kiểm tra toàn bộ dự án  |
+
+GitHub Actions tự động kiểm thử và build ứng dụng khi push code hoặc tạo Pull Request vào nhánh main.
+
+Kết quả kiểm thử đã được xác nhận trên Windows và môi trường Ubuntu của GitHub Actions.
+
+Phạm vi kiểm thử hiện tại là frontend, chưa bao gồm backend và lưu trữ đám mây.
 
 ## 8. Hạn chế hiện tại
 

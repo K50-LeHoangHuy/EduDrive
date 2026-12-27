@@ -9,6 +9,8 @@ import {
   Star,
   Download,
   Info,
+  Trash2,
+  RotateCcw,
 } from 'lucide-react'
 
 export default function ItemMenu({
@@ -63,58 +65,88 @@ export default function ItemMenu({
     }
   }, [onClose])
 
-  const actions = [
-    ...(item.type === 'folder'
-      ? [
-          {
-            id: 'open',
-            label: 'Mở thư mục',
-            icon: FolderOpen,
-          },
-        ]
-      : []),
+  const actions = item.deletedAt
+    ? [
+        {
+          id: 'restore',
+          label: 'Khôi phục',
+          icon: RotateCcw,
+        },
+        {
+          id: 'info',
+          label: 'Thông tin chi tiết',
+          icon: Info,
+        },
+        {
+          id: 'permanent-delete',
+          label: 'Xóa vĩnh viễn',
+          icon: Trash2,
+          danger: true,
+          separator: true,
+        },
+      ]
+    : [
+        ...(item.type === 'folder'
+          ? [
+              {
+                id: 'open',
+                label: 'Mở thư mục',
+                icon: FolderOpen,
+              },
+            ]
+          : []),
 
-    {
-      id: 'rename',
-      label: 'Đổi tên',
-      icon: Pencil,
-    },
-    {
-      id: 'move',
-      label: 'Di chuyển',
-      icon: FolderInput,
-    },
-    {
-      id: 'favorite',
-      label: item.favorite
-        ? 'Bỏ yêu thích'
-        : 'Thêm vào yêu thích',
-      icon: Star,
-    },
+        {
+          id: 'rename',
+          label: 'Đổi tên',
+          icon: Pencil,
+        },
+        {
+          id: 'move',
+          label: 'Di chuyển',
+          icon: FolderInput,
+        },
+        {
+          id: 'favorite',
+          label: item.favorite
+            ? 'Bỏ yêu thích'
+            : 'Thêm vào yêu thích',
+          icon: Star,
+        },
 
-    ...(item.type === 'file'
-      ? [
-          {
-            id: 'download',
-            label: 'Tải xuống',
-            icon: Download,
-          },
-        ]
-      : []),
+        ...(item.type === 'file'
+          ? [
+              {
+                id: 'download',
+                label: 'Tải xuống',
+                icon: Download,
+              },
+            ]
+          : []),
 
-    {
-      id: 'info',
-      label: 'Thông tin chi tiết',
-      icon: Info,
-    },
-  ]
+        {
+          id: 'info',
+          label: 'Thông tin chi tiết',
+          icon: Info,
+        },
+        {
+          id: 'trash',
+          label: 'Chuyển vào thùng rác',
+          icon: Trash2,
+          danger: true,
+          separator: true,
+        },
+      ]
 
   const width = Math.min(
-    240,
+    260,
     window.innerWidth - 16
   )
 
-  const height = actions.length * 44 + 12
+  const height =
+    actions.length * 44 +
+    actions.filter((action) => action.separator).length * 9 +
+    12
 
   const left = Math.max(
     8,
@@ -158,33 +190,47 @@ export default function ItemMenu({
         const Icon = action.icon
 
         return (
-          <button
-            key={action.id}
-            type="button"
-            onClick={() => {
-              onAction(action.id, item)
-              onClose()
-            }}
-            className="
-              flex h-11 w-full items-center
-              gap-3 rounded-md px-3
-              text-left text-[15px]
-              hover:bg-[var(--surface-hover)]
-            "
-          >
-            <Icon
-              size={19}
-              strokeWidth={1.8}
-              className={
-                action.id === 'favorite' &&
-                item.favorite
-                  ? 'fill-amber-400 text-amber-500'
-                  : 'text-[var(--text-secondary)]'
-              }
-            />
+          <div key={action.id}>
+            {action.separator && (
+              <div className="
+                my-1 border-t border-[var(--border)]
+              " />
+            )}
 
-            {action.label}
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                onAction(action.id, item)
+                onClose()
+              }}
+              className={`
+                flex h-11 w-full items-center
+                gap-3 rounded-md px-3
+                text-left text-[15px]
+                hover:bg-[var(--surface-hover)]
+                ${
+                  action.danger
+                    ? 'text-[var(--danger)]'
+                    : ''
+                }
+              `}
+            >
+              <Icon
+                size={19}
+                strokeWidth={1.8}
+                className={
+                  action.danger
+                    ? 'text-[var(--danger)]'
+                    : action.id === 'favorite' &&
+                        item.favorite
+                      ? 'fill-amber-400 text-amber-500'
+                      : 'text-[var(--text-secondary)]'
+                }
+              />
+
+              {action.label}
+            </button>
+          </div>
         )
       })}
     </div>,
