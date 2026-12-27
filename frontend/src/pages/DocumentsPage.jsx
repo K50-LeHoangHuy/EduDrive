@@ -28,6 +28,7 @@ import DocumentListHeader from "../components/documents/DocumentListHeader";
 import ItemCard from "../components/documents/ItemCard";
 import ItemMenu from "../components/documents/ItemMenu";
 import ItemActionsDialog from "../components/documents/ItemActionsDialog";
+import DocumentPreview from "../components/preview/DocumentPreview";
 
 import { useViewPreferences } from "../hooks/useViewPreferences";
 
@@ -117,6 +118,17 @@ export default function DocumentsPage({ type = "documents" }) {
   const [trashDialog, setTrashDialog] = useState(null);
 
   const [notice, setNotice] = useState("");
+
+  const [previewId, setPreviewId] = useState(null);
+  const previewItem = items.find(
+    (item) => item.id === previewId && item.type === "file" && !item.deletedAt,
+  );
+
+  function openPreview(item) {
+    if (item.type !== "file" || item.deletedAt) return;
+    setActionError("");
+    setPreviewId(item.id);
+  }
 
   const config = pageConfig[type];
 
@@ -267,6 +279,10 @@ export default function DocumentsPage({ type = "documents" }) {
       switch (action) {
         case "open":
           openFolder(item.id);
+          break;
+
+        case "preview":
+          openPreview(item);
           break;
 
         case "favorite":
@@ -581,6 +597,7 @@ export default function DocumentsPage({ type = "documents" }) {
               item={item}
               viewMode={viewMode}
               onOpen={openFolder}
+              onPreview={openPreview}
               onMenu={handleMenu}
               originalPath={item.deletedAt ? getOriginalPath(item) : undefined}
             />
@@ -673,6 +690,16 @@ export default function DocumentsPage({ type = "documents" }) {
           onRename={renameItem}
           onMove={moveItem}
           onClose={() => setActionDialog(null)}
+        />
+      )}
+
+      {previewItem && (
+        <DocumentPreview
+          key={previewItem.id}
+          item={previewItem}
+          onClose={() => setPreviewId(null)}
+          onReady={() => markAccessed(previewItem.id)}
+          onDownload={() => downloadItem(previewItem.id)}
         />
       )}
 

@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 
 import {
   FolderOpen,
+  Eye,
   Pencil,
   FolderInput,
   Star,
@@ -94,7 +95,13 @@ export default function ItemMenu({
                 icon: FolderOpen,
               },
             ]
-          : []),
+          : [
+              {
+                id: 'preview',
+                label: 'Xem trước',
+                icon: Eye,
+              },
+            ]),
 
         {
           id: 'rename',

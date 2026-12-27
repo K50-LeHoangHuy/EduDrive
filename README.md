@@ -4,38 +4,37 @@
 
 ![Phiên bản](https://img.shields.io/badge/version-0.1.0-blue)
 ![Trạng thái](https://img.shields.io/badge/status-in%20development-orange)
-![Kiểm thử](https://img.shields.io/badge/tests-110%2F110-brightgreen)
+![Kiểm thử](https://img.shields.io/badge/tests-223%2F223-brightgreen)
+![CI](https://github.com/K50-LeHoangHuy/EduDrive/actions/workflows/ci.yml/badge.svg)
 
 ## 1. Giới thiệu
 
-EduDrive là dự án cá nhân được xây dựng nhằm hỗ trợ
-sinh viên lưu trữ, sắp xếp và quản lý tài liệu học tập
-như bài giảng, giáo trình, bài tập và đề thi.
+EduDrive là dự án cá nhân được xây dựng nhằm hỗ trợ sinh viên lưu trữ, sắp xếp và quản lý tài liệu học tập như bài giảng, giáo trình, bài tập và đề thi.
 
-Dự án hướng đến một ứng dụng lưu trữ đám mây đơn giản,
-dễ sử dụng, giao diện tối giản và hỗ trợ nhiều thiết bị,
-giúp giảm sự phụ thuộc vào bộ nhớ máy tính cá nhân.
+Dự án hướng đến một ứng dụng lưu trữ đám mây đơn giản, dễ sử dụng, giao diện tối giản và hỗ trợ nhiều thiết bị, giúp giảm sự phụ thuộc vào bộ nhớ máy tính cá nhân.
 
-Bên cạnh mục đích sử dụng thực tế, dự án còn là cơ hội
-để tìm hiểu và thực hành quy trình phát triển một ứng dụng
-web từ thiết kế giao diện, xây dựng chức năng, kiểm thử,
-tích hợp backend đến triển khai sản phẩm.
+Bên cạnh mục đích sử dụng thực tế, dự án còn là cơ hội để tìm hiểu và thực hành quy trình phát triển một ứng dụng web từ thiết kế giao diện, xây dựng chức năng, kiểm thử, tích hợp backend đến triển khai sản phẩm.
 
 ## 2. Chức năng
 
 ### Đã hoàn thành
 
+#### Quản lý thư viện và thư mục
+
 - [x] Giao diện thư viện tài liệu cá nhân.
 - [x] Giao diện thư viện dùng chung.
 - [x] Tạo thư mục và thư mục con.
+- [x] Kiểm tra tên thư mục hợp lệ.
+- [x] Ngăn tạo thư mục trùng tên.
+- [x] Điều hướng và hiển thị đường dẫn thư mục.
+- [x] Hỗ trợ Back/Forward của trình duyệt.
+
+#### Tải và quản lý tài liệu
+
 - [x] Chọn và tải nhiều tài liệu lên giao diện.
 - [x] Hỗ trợ kéo thả file.
-- [x] Kiểm tra giới hạn dung lượng file.
-- [x] Hiển thị tài liệu dạng danh sách và dạng lưới.
-- [x] Tìm kiếm tiếng Việt có dấu và không dấu.
-- [x] Lọc tài liệu theo định dạng.
-- [x] Sắp xếp theo tên, ngày cập nhật và dung lượng.
-- [x] Thống kê số lượng và dung lượng tài liệu.
+- [x] Kiểm tra giới hạn dung lượng 100 MB/file.
+- [x] Kiểm tra file trùng tên.
 - [x] Menu thao tác bằng nút ba chấm và chuột phải.
 - [x] Đổi tên file và thư mục.
 - [x] Di chuyển file và thư mục.
@@ -43,25 +42,68 @@ tích hợp backend đến triển khai sản phẩm.
 - [x] Hiển thị tài liệu đã truy cập gần đây.
 - [x] Tải tài liệu xuống máy tính.
 - [x] Xem thông tin chi tiết tài liệu.
+
+#### Hiển thị, tìm kiếm và sắp xếp
+
+- [x] Hiển thị tài liệu dạng danh sách và dạng lưới.
+- [x] Tìm kiếm tiếng Việt có dấu và không dấu.
+- [x] Tìm kiếm không phân biệt chữ hoa và chữ thường.
+- [x] Tìm kiếm trong thư mục con.
+- [x] Lọc tài liệu theo định dạng.
+- [x] Sắp xếp theo tên, ngày cập nhật và dung lượng.
+- [x] Thống kê số lượng và dung lượng tài liệu.
+- [x] Ghi nhớ tùy chọn hiển thị và sắp xếp.
+
+#### Thùng rác và khôi phục
+
+- [x] Chuyển file và thư mục vào thùng rác.
+- [x] Khôi phục tài liệu về vị trí ban đầu.
+- [x] Khôi phục cấu trúc thư mục nhiều cấp.
+- [x] Khôi phục về thư mục gốc khi thư mục cha không còn.
+- [x] Kiểm tra trùng tên khi khôi phục.
+- [x] Xóa tài liệu vĩnh viễn.
+- [x] Làm trống thùng rác.
+- [x] Hiển thị thời gian xóa và vị trí ban đầu.
+- [x] Xác nhận trước khi thực hiện thao tác xóa.
+
+#### Xem trước tài liệu
+
+- [x] Xem trực tiếp tài liệu PDF bằng PDF.js.
+- [x] Xem trước hình ảnh JPG, JPEG, PNG, WebP, GIF và BMP.
+- [x] Chuyển trang trước và trang sau đối với PDF.
+- [x] Phóng to và thu nhỏ từ 50% đến 200%.
+- [x] Đặt lại mức thu phóng về 100%.
+- [x] Mở rộng trình xem toàn màn hình.
+- [x] Tải xuống trực tiếp từ trình xem.
+- [x] Mở tài liệu bằng menu thao tác hoặc nhấn đúp chuột.
+- [x] Hỗ trợ thao tác trên thiết bị cảm ứng.
+- [x] Đóng trình xem bằng phím Escape.
+- [x] Ghi nhận tài liệu đã xem thành công vào mục Gần đây.
+- [x] Thông báo khi tài liệu bị lỗi hoặc chưa hỗ trợ xem trước.
+- [x] Tối ưu hiển thị PDF khổ lớn.
+- [x] Khắc phục hiện tượng giật chớp khi render PDF.
+- [x] Giải phóng tài nguyên sau khi đóng trình xem.
+
+#### Giao diện và trải nghiệm người dùng
+
+- [x] Giao diện tối giản, dễ sử dụng.
 - [x] Chế độ giao diện sáng và tối.
-- [x] Ghi nhớ tùy chọn hiển thị.
-- [x] Hỗ trợ giao diện trên nhiều kích thước màn hình.
+- [x] Ghi nhớ tùy chọn giao diện.
+- [x] Hỗ trợ nhiều kích thước màn hình.
+- [x] Hỗ trợ thao tác bằng chuột, bàn phím và cảm ứng.
 
 ### Chức năng tiếp theo
 
-- [ ] Xóa tài liệu vào thùng rác.
-- [ ] Khôi phục tài liệu.
-- [ ] Xóa tài liệu vĩnh viễn.
-- [ ] Làm trống thùng rác.
-- [ ] Xem trước tài liệu PDF.
-- [ ] Xem trước hình ảnh.
-- [ ] Thu gọn và mở rộng thanh bên.
-- [ ] Giao diện theo chế độ hệ thống.
+- [ ] Thu gọn và mở rộng thanh bên trên máy tính.
+- [ ] Giao diện tự động theo chế độ hệ thống.
+- [ ] Hoàn thiện trang cài đặt.
 - [ ] Đăng nhập và xác thực người dùng.
-- [ ] Kết nối cơ sở dữ liệu.
+- [ ] Quản lý tài khoản người dùng.
+- [ ] Kết nối backend và cơ sở dữ liệu.
 - [ ] Lưu trữ tài liệu trên đám mây.
 - [ ] Quản lý hạn mức lưu trữ.
 - [ ] Phân quyền truy cập tài liệu.
+- [ ] Kiểm thử tích hợp và bảo mật hệ thống.
 - [ ] Triển khai ứng dụng trực tuyến.
 
 ## 3. Công nghệ sử dụng
@@ -75,8 +117,18 @@ tích hợp backend đến triển khai sản phẩm.
 | Tailwind CSS | Thiết kế giao diện                      |
 | React Router | Điều hướng giữa các trang               |
 | Lucide React | Hệ thống biểu tượng                     |
-| ESLint       | Kiểm tra chất lượng mã nguồn            |
 | Inter        | Font chữ giao diện                      |
+| PDF.js       | Hiển thị và xem trước tài liệu PDF      |
+
+### Kiểm thử và đảm bảo chất lượng
+
+| Công nghệ             | Mục đích                           |
+| --------------------- | ---------------------------------- |
+| ESLint                | Kiểm tra chất lượng mã nguồn       |
+| Vitest                | Kiểm thử đơn vị                    |
+| React Testing Library | Hỗ trợ kiểm thử React              |
+| Playwright            | Kiểm thử đầu cuối (E2E)            |
+| GitHub Actions        | Tự động kiểm thử và build ứng dụng |
 
 ### Backend và hạ tầng dự kiến
 
@@ -91,6 +143,9 @@ tích hợp backend đến triển khai sản phẩm.
 ## 4. Cấu trúc dự án
 
     EduDrive/
+    ├── .github/
+    │   └── workflows/
+    │       └── ci.yml
     ├── frontend/
     │   ├── public/
     │   ├── src/
@@ -98,7 +153,8 @@ tích hợp backend đến triển khai sản phẩm.
     │   │   │   ├── common/
     │   │   │   ├── documents/
     │   │   │   ├── folders/
-    │   │   │   └── layout/
+    │   │   │   ├── layout/
+    │   │   │   └── preview/
     │   │   ├── config/
     │   │   ├── contexts/
     │   │   ├── hooks/
@@ -108,8 +164,15 @@ tích hợp backend đến triển khai sản phẩm.
     │   │   ├── App.jsx
     │   │   ├── index.css
     │   │   └── main.jsx
+    │   ├── tests/
+    │   │   ├── unit/
+    │   │   ├── e2e/
+    │   │   └── setup.js
+    │   ├── eslint.config.js
     │   ├── package.json
     │   ├── package-lock.json
+    │   ├── playwright.config.js
+    │   ├── vitest.config.js
     │   └── vite.config.js
     ├── .gitignore
     ├── README.md
@@ -119,9 +182,14 @@ tích hợp backend đến triển khai sản phẩm.
 
 ### Yêu cầu môi trường
 
-- Node.js
-- npm
-- Git
+- Node.js 24 trở lên (khuyến nghị).
+- npm.
+- Git.
+
+### Tải mã nguồn
+
+    git clone https://github.com/K50-LeHoangHuy/EduDrive.git
+    cd EduDrive
 
 ### Cài đặt thư viện
 
@@ -144,6 +212,12 @@ http://localhost:5173
 
     npm run build
 
+Sau khi build thành công, mã nguồn triển khai được tạo trong thư mục `frontend/dist`.
+
+### Chạy thử bản build
+
+    npm run preview
+
 ## 6. Tiến độ phát triển
 
 | Giai đoạn | Nội dung                              | Trạng thái     |
@@ -157,59 +231,136 @@ http://localhost:5173
 | 7         | Kiểm thử và bảo mật hệ thống          | Chưa thực hiện |
 | 8         | Triển khai và hoàn thiện sản phẩm     | Chưa thực hiện |
 
+### Chi tiết giai đoạn 3
+
+| Phần | Nội dung                                   | Trạng thái     |
+| ---- | ------------------------------------------ | -------------- |
+| 3.1  | Quản lý thư mục                            | Hoàn thành     |
+| 3.2  | Tải tài liệu và kéo thả                    | Hoàn thành     |
+| 3.3  | Hiển thị danh sách và dạng lưới            | Hoàn thành     |
+| 3.4  | Tìm kiếm, lọc và sắp xếp                   | Hoàn thành     |
+| 3.5  | Menu thao tác và quản lý tài liệu          | Hoàn thành     |
+| 3.6  | Thùng rác và khôi phục                     | Hoàn thành     |
+| 3.7  | Xem trước PDF và hình ảnh                  | Hoàn thành     |
+| 3.8  | Hoàn thiện thanh bên và giao diện hệ thống | Chưa thực hiện |
+
+**Tiến độ giai đoạn 3: 7/8 phần (87,5%).**
+
 ## 7. Kiểm thử phần mềm
 
 EduDrive sử dụng kiểm thử tự động để đảm bảo các chức năng hoạt động ổn định và hạn chế lỗi hồi quy trong quá trình phát triển.
 
+### Kết quả kiểm thử mới nhất
+
+Ngày kiểm thử: 27/12/2026.
+
 | Công cụ        | Mục đích                | Kết quả      |
 | -------------- | ----------------------- | ------------ |
-| Vitest         | Kiểm thử đơn vị         | 112/112 PASS |
-| Playwright     | Kiểm thử đầu cuối (E2E) | 59/59 PASS   |
+| Vitest         | Kiểm thử đơn vị         | 141/141 PASS |
+| Playwright     | Kiểm thử đầu cuối (E2E) | 82/82 PASS   |
 | ESLint         | Kiểm tra mã nguồn       | PASS         |
 | Vite           | Đóng gói ứng dụng       | PASS         |
 | GitHub Actions | Tích hợp liên tục (CI)  | PASS         |
 
-**Tổng số ca kiểm thử tự động: 171/171 PASS (100%).**
+**Tổng số ca kiểm thử tự động: 223/223 PASS (100%).**
+
+### Phân loại Unit Test
+
+| Nhóm kiểm thử                     |   Số ca |
+| --------------------------------- | ------: |
+| Xử lý file và dung lượng          |      37 |
+| Tìm kiếm, lọc và sắp xếp tài liệu |      27 |
+| Quản lý tài liệu và thư mục       |      48 |
+| Xử lý xem trước tài liệu          |      29 |
+| **Tổng cộng**                     | **141** |
+
+### Phân loại E2E Test
+
+| Nhóm kiểm thử                    |  Số ca |
+| -------------------------------- | -----: |
+| Khởi động ứng dụng               |      6 |
+| Quản lý thư viện và tài liệu     |     34 |
+| Tùy chọn giao diện và responsive |      5 |
+| Thùng rác và khôi phục           |     14 |
+| Xem trước PDF và hình ảnh        |     17 |
+| Hồi quy lỗi giật chớp PDF        |      6 |
+| **Tổng cộng**                    | **82** |
+
+### Kiểm thử hồi quy PDF
+
+Bộ kiểm thử hồi quy được bổ sung sau khi phát hiện hiện tượng giật chớp khi hiển thị PDF khổ lớn.
+
+| Nội dung kiểm thử                            | Kết quả |
+| -------------------------------------------- | ------- |
+| PDF khổ lớn ở mức zoom 100%                  | PASS    |
+| PDF khổ lớn ở mức zoom 200%                  | PASS    |
+| Chuyển đổi giữa trang lớn và trang nhỏ       | PASS    |
+| Duy trì canvas khi chuyển trang và thu phóng | PASS    |
+| Thay đổi kích thước cửa sổ                   | PASS    |
+| Bật và tắt toàn màn hình ở mức zoom 200%     | PASS    |
+
+### Cài đặt trình duyệt kiểm thử
+
+    npx playwright install chromium
 
 ### Chạy kiểm thử
 
-```bash
-cd frontend
-npm run test:all
-```
+    npm run test:all
 
 ### Các lệnh kiểm thử
 
-| Lệnh                | Công dụng               |
-| ------------------- | ----------------------- |
-| npm test            | Chạy Unit Test          |
-| npm run test:e2e    | Chạy E2E Test           |
-| npm run test:e2e:ui | Mở giao diện Playwright |
-| npm run test:report | Xem báo cáo kiểm thử    |
-| npm run test:all    | Kiểm tra toàn bộ dự án  |
+| Lệnh                | Công dụng                        |
+| ------------------- | -------------------------------- |
+| npm test            | Chạy Unit Test                   |
+| npm run test:watch  | Chạy Unit Test ở chế độ theo dõi |
+| npm run test:e2e    | Chạy E2E Test                    |
+| npm run test:e2e:ui | Mở giao diện Playwright          |
+| npm run test:report | Xem báo cáo kiểm thử             |
+| npm run test:all    | Kiểm tra toàn bộ dự án           |
 
-GitHub Actions tự động kiểm thử và build ứng dụng khi push code hoặc tạo Pull Request vào nhánh main.
+Lưu ý: Cần dừng máy chủ Vite đang chạy trên cổng 5173 trước khi chạy E2E Test.
+
+### Tích hợp liên tục (CI)
+
+GitHub Actions tự động thực hiện các công việc sau khi push code hoặc tạo Pull Request vào nhánh main:
+
+1. Cài đặt các thư viện cần thiết.
+2. Kiểm tra mã nguồn bằng ESLint.
+3. Chạy Unit Test bằng Vitest.
+4. Cài đặt trình duyệt Chromium.
+5. Chạy E2E Test bằng Playwright.
+6. Build ứng dụng.
+7. Lưu báo cáo kiểm thử.
 
 Kết quả kiểm thử đã được xác nhận trên Windows và môi trường Ubuntu của GitHub Actions.
+
+Xem lịch sử kiểm thử tại:
+
+https://github.com/K50-LeHoangHuy/EduDrive/actions
 
 Phạm vi kiểm thử hiện tại là frontend, chưa bao gồm backend và lưu trữ đám mây.
 
 ## 8. Hạn chế hiện tại
 
-Phiên bản hiện tại đang trong giai đoạn xây dựng frontend,
-chưa kết nối với backend và cơ sở dữ liệu.
+- Dự án đang trong giai đoạn xây dựng frontend.
+- Chưa kết nối backend và cơ sở dữ liệu.
+- Chưa có chức năng đăng nhập và xác thực người dùng.
+- Chưa lưu trữ tài liệu thực sự trên đám mây.
+- File và thư mục được quản lý tạm thời trong bộ nhớ ứng dụng.
+- Dữ liệu tài liệu sẽ mất khi tải lại trang.
+- Chưa hỗ trợ tải toàn bộ thư mục dưới dạng ZIP.
+- Chưa hỗ trợ xem trực tiếp Word, Excel và PowerPoint.
+- Trình xem PDF chưa hỗ trợ tìm kiếm văn bản, chọn văn bản và cuộn liên tục nhiều trang.
 
-Tài liệu và thư mục được quản lý tạm thời trong bộ nhớ
-của ứng dụng. Khi tải lại trang, dữ liệu tài liệu sẽ mất.
-
-Chức năng xác thực, phân quyền và lưu trữ tài liệu
-trực tuyến sẽ được bổ sung trong các giai đoạn tiếp theo.
+Các chức năng xác thực, phân quyền và lưu trữ tài liệu trực tuyến sẽ được bổ sung trong những giai đoạn tiếp theo.
 
 ## 9. Lịch sử phát triển
 
-- Phiên bản hiện tại: v0.1.0.
-- Ngày cập nhật: 26/12/2026.
+- Phiên bản phát hành gần nhất: v0.1.0.
+- Phiên bản đang phát triển: v0.2.0.
+- Ngày cập nhật: 27/12/2026.
 - Trạng thái: Đang phát triển.
+- Tiến độ hiện tại: Hoàn thành phần 3.7.
 
 Xem chi tiết các thay đổi tại [CHANGELOG.md](CHANGELOG.md).
 
@@ -217,5 +368,6 @@ Xem chi tiết các thay đổi tại [CHANGELOG.md](CHANGELOG.md).
 
 **Lê Hoàng Huy**
 
-Dự án cá nhân phục vụ nhu cầu học tập, lưu trữ tài liệu
-và nâng cao kỹ năng phát triển ứng dụng web.
+Dự án cá nhân phục vụ nhu cầu học tập, lưu trữ tài liệu và nâng cao kỹ năng phát triển ứng dụng web.
+
+GitHub: https://github.com/K50-LeHoangHuy

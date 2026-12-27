@@ -12,6 +12,7 @@ export default function ItemCard({
   item,
   viewMode,
   onOpen,
+  onPreview,
   onMenu,
   originalPath,
 }) {
@@ -70,6 +71,7 @@ export default function ItemCard({
           <DocumentCard
             document={item}
             viewMode={viewMode}
+            onPreview={onPreview}
           />
         )}
       </div>
