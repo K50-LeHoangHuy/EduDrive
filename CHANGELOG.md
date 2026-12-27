@@ -2,9 +2,9 @@
 
 Tài liệu ghi nhận quá trình phát triển, các chức năng được bổ sung, cải tiến và kết quả kiểm thử của dự án EduDrive qua từng phiên bản.
 
-## [0.2.0] - Đang phát triển
+## [0.2.0] - Chuẩn bị phát hành
 
-Phiên bản tập trung hoàn thiện các chức năng quản lý tài liệu trên frontend, tích hợp kiểm thử tự động và cải thiện trải nghiệm người dùng.
+Phiên bản tập trung hoàn thiện các chức năng quản lý tài liệu trên frontend, tích hợp kiểm thử tự động và cải thiện trải nghiệm người dùng trên máy tính và điện thoại.
 
 Cập nhật gần nhất: 27/12/2026.
 
@@ -87,6 +87,7 @@ Hoàn thành ngày 27/12/2026.
 - Kiểm tra tính toàn vẹn của file tải xuống.
 - Kiểm tra khả năng hiển thị trên thiết bị cảm ứng.
 - Kiểm tra lại lỗi giật chớp bằng tài liệu PDF thực tế.
+- Xác nhận GitHub Actions thành công.
 
 Tổng số ca kiểm thử được bổ sung: 52.
 
@@ -107,27 +108,127 @@ Kết quả kiểm thử hồi quy: 6/6 PASS.
 
 #### 3.8. Hoàn thiện thanh bên và giao diện hệ thống
 
-Trạng thái: Chưa thực hiện.
+Hoàn thành ngày 27/12/2026.
 
-- [ ] Thu gọn và mở rộng thanh bên trên máy tính.
-- [ ] Bổ sung chế độ giao diện theo hệ thống.
-- [ ] Ghi nhớ tùy chọn thanh bên.
-- [ ] Hoàn thiện trải nghiệm giao diện trên nhiều thiết bị.
-- [ ] Bổ sung kiểm thử tự động cho các chức năng mới.
-- [ ] Kiểm thử hồi quy toàn bộ frontend.
+##### Tính năng bổ sung
 
-### Tổng kết kiểm thử hiện tại
+- Thu gọn và mở rộng thanh bên trên máy tính.
+- Thay đổi chiều rộng thanh bên giữa 256px và 76px.
+- Hiển thị biểu tượng khi thanh bên thu gọn.
+- Hiển thị tooltip cho các chức năng trên thanh bên.
+- Ghi nhớ trạng thái thanh bên sau khi tải lại trang.
+- Hỗ trợ tải tài liệu từ thanh bên thu gọn.
+- Bổ sung chế độ giao diện sáng (Light Mode).
+- Bổ sung chế độ giao diện tối (Dark Mode).
+- Bổ sung chế độ giao diện theo hệ thống (System Mode).
+- Sử dụng chế độ theo hệ thống làm tùy chọn mặc định khi chưa có lựa chọn được lưu.
+- Tự động cập nhật giao diện khi hệ điều hành thay đổi chế độ sáng hoặc tối.
+- Xây dựng trang cài đặt giao diện riêng.
+- Đồng bộ tùy chọn giao diện giữa thanh công cụ và trang cài đặt.
+- Ghi nhớ tùy chọn giao diện sau khi tải lại trang.
+- Giữ nguyên tùy chọn giao diện từ phiên bản trước.
+- Hỗ trợ menu điều hướng riêng trên điện thoại.
+- Đóng menu bằng nút đóng, phím Escape hoặc chạm bên ngoài.
 
-| Hạng mục          | Kết quả      |
-| ----------------- | ------------ |
-| Unit Test         | 141/141 PASS |
-| E2E Test          | 82/82 PASS   |
-| Tổng cộng         | 223/223 PASS |
-| ESLint            | PASS         |
-| Production Build  | PASS         |
-| GitHub Actions CI | PASS         |
+##### Sửa lỗi và cải tiến
 
-Tỷ lệ thành công: 100%.
+- Khắc phục lỗi hiển thị đồng thời nút mở và đóng thanh bên.
+- Cải thiện không gian hiển thị tài liệu khi thanh bên thu gọn.
+- Tách biệt trạng thái thanh bên trên máy tính và điện thoại.
+- Giữ nguyên trạng thái thanh bên khi thay đổi kích thước cửa sổ.
+- Cải thiện khả năng điều hướng bằng bàn phím.
+- Khôi phục focus về nút mở menu khi đóng bằng phím Escape.
+- Tối ưu giao diện trên màn hình nhỏ.
+- Tối ưu không gian tìm kiếm trên điện thoại.
+- Loại bỏ thông tin phiên bản chưa chính xác trên thanh bên.
+- Không làm mất tài liệu khi thay đổi trạng thái thanh bên.
+- Giữ nguyên trạng thái tìm kiếm và chế độ hiển thị tài liệu.
+- Không yêu cầu cài đặt thêm thư viện.
+
+##### Kiểm thử và chất lượng
+
+- Bổ sung 6 Unit Test cho tùy chọn thanh bên.
+- Bổ sung 15 Unit Test cho tùy chọn giao diện.
+- Bổ sung 14 E2E Test cho thanh bên và chế độ giao diện.
+- Kiểm thử khả năng ghi nhớ tùy chọn thanh bên.
+- Kiểm thử khả năng ghi nhớ tùy chọn giao diện.
+- Kiểm thử khả năng đồng bộ giao diện với hệ điều hành.
+- Kiểm thử khả năng giữ nguyên tùy chọn từ phiên bản trước.
+- Kiểm thử khả năng điều hướng trên thiết bị di động.
+- Kiểm thử khả năng hiển thị trên màn hình 320px.
+- Kiểm thử khả năng thay đổi kích thước cửa sổ.
+- Kiểm thử khả năng điều hướng bằng bàn phím.
+- Kiểm thử hồi quy toàn bộ chức năng frontend.
+- Kiểm tra giao diện thực tế trên máy tính.
+- Kiểm tra giao diện thực tế trên điện thoại.
+
+Tổng số ca kiểm thử tự động được bổ sung: 35.
+
+Kết quả kiểm thử tự động: 258/258 PASS.
+
+##### Kết quả kiểm thử chức năng mới
+
+| Nhóm kiểm thử                            |  Số ca | Kết quả  |
+| ---------------------------------------- | -----: | -------- |
+| Unit Test - Tùy chọn thanh bên           |      6 | PASS     |
+| Unit Test - Tùy chọn giao diện           |     15 | PASS     |
+| E2E Test - Thanh bên máy tính            |      5 | PASS     |
+| E2E Test - Menu điện thoại và responsive |      5 | PASS     |
+| E2E Test - Cài đặt giao diện             |      4 | PASS     |
+| **Tổng cộng**                            | **35** | **PASS** |
+
+##### Kết quả kiểm tra giao diện điện thoại
+
+| Nội dung kiểm tra                 | Kết quả |
+| --------------------------------- | ------- |
+| Giao diện không bị tràn ngang     | PASS    |
+| Mở và đóng thanh bên              | PASS    |
+| Chạm bên ngoài để đóng thanh bên  | PASS    |
+| Tạo thư mục mới                   | PASS    |
+| Tải tài liệu từ điện thoại        | PASS    |
+| Chuyển đổi List/Grid              | PASS    |
+| Tìm kiếm tài liệu                 | PASS    |
+| Mở menu ba chấm                   | PASS    |
+| Xem trước PDF và hình ảnh         | PASS    |
+| Phóng to và thu nhỏ PDF           | PASS    |
+| Chuyển đổi Light/Dark/System Mode | PASS    |
+| Xoay ngang và xoay dọc điện thoại | PASS    |
+
+Kết quả kiểm tra giao diện điện thoại thực tế: 12/12 PASS.
+
+### Tổng kết kiểm thử phiên bản
+
+| Hạng mục                      | Kết quả                            |
+| ----------------------------- | ---------------------------------- |
+| Unit Test                     | 162/162 PASS                       |
+| E2E Test                      | 96/96 PASS                         |
+| Tổng số ca kiểm thử tự động   | 258/258 PASS                       |
+| ESLint                        | PASS                               |
+| Production Build              | PASS                               |
+| Kiểm tra giao diện máy tính   | PASS                               |
+| Kiểm tra giao diện điện thoại | 12/12 PASS                         |
+| GitHub Actions CI             | Chờ xác nhận bản cập nhật mới nhất |
+
+Tỷ lệ thành công của bộ kiểm thử tự động: 100%.
+
+Bộ kiểm thử tự động đã được thực hiện thành công trên Windows và môi trường Linux với Chromium.
+
+Các ca kiểm tra giao diện thủ công được ghi nhận riêng, không cộng vào tổng số ca kiểm thử tự động.
+
+### Phân loại bộ kiểm thử tự động
+
+| Nhóm kiểm thử                    | Unit Test | E2E Test | Tổng cộng |
+| -------------------------------- | --------: | -------: | --------: |
+| Khởi động ứng dụng               |         0 |        6 |         6 |
+| Xử lý file và dung lượng         |        37 |        0 |        37 |
+| Tìm kiếm, lọc và sắp xếp         |        27 |        0 |        27 |
+| Quản lý thư viện và tài liệu     |        48 |       34 |        82 |
+| Thùng rác và khôi phục           |         0 |       14 |        14 |
+| Xem trước PDF và hình ảnh        |        29 |       17 |        46 |
+| Hồi quy lỗi giật chớp PDF        |         0 |        6 |         6 |
+| Tùy chọn giao diện và responsive |         0 |        5 |         5 |
+| Thanh bên và System Mode         |        21 |       14 |        35 |
+| **Tổng cộng**                    |   **162** |   **96** |   **258** |
 
 ### Quá trình phát triển bộ kiểm thử
 
@@ -136,6 +237,9 @@ Tỷ lệ thành công: 100%.
 | 3.6 - Thùng rác và khôi phục      |       112 |       59 |       171 |
 | 3.7 - Xem trước tài liệu          |       141 |       76 |       217 |
 | 3.7 - Khắc phục lỗi giật chớp PDF |       141 |       82 |       223 |
+| 3.8 - Thanh bên và System Mode    |       162 |       96 |       258 |
+
+Tổng số ca kiểm thử tự động tăng từ 171 lên 258, bổ sung 87 ca kể từ khi hoàn thành phần 3.6.
 
 ### Hạn chế hiện tại
 
@@ -143,18 +247,41 @@ Tỷ lệ thành công: 100%.
 - Chưa có chức năng xác thực người dùng.
 - Chưa lưu trữ tài liệu trên đám mây.
 - Dữ liệu tài liệu sẽ mất khi tải lại trang.
+- Chưa đồng bộ tài liệu giữa nhiều thiết bị.
 - Chưa hỗ trợ tải toàn bộ thư mục dưới dạng ZIP.
 - Chưa hỗ trợ xem trước Word, Excel và PowerPoint.
-- Chưa hỗ trợ tìm kiếm văn bản và cuộn liên tục nhiều trang PDF.
+- Chưa hỗ trợ tìm kiếm văn bản, chọn văn bản và cuộn liên tục nhiều trang PDF.
 
 ### Tiến độ phiên bản
 
 - [x] Phần 3.6 - Thùng rác và khôi phục tài liệu.
 - [x] Phần 3.7 - Xem trước PDF và hình ảnh.
-- [ ] Phần 3.8 - Hoàn thiện thanh bên và giao diện hệ thống.
-- [ ] Kiểm thử hồi quy toàn bộ frontend.
-- [ ] Hoàn thiện giai đoạn phát triển frontend.
-- [ ] Phát hành phiên bản v0.2.0.
+- [x] Phần 3.8 - Hoàn thiện thanh bên và giao diện hệ thống.
+- [x] Kiểm thử hồi quy toàn bộ frontend.
+- [x] Kiểm tra giao diện máy tính.
+- [x] Kiểm tra giao diện điện thoại.
+- [x] Hoàn thiện giai đoạn phát triển frontend.
+- [ ] Xác nhận GitHub Actions cho bản cập nhật mới nhất.
+- [ ] Merge mã nguồn vào nhánh main.
+- [ ] Tạo tag v0.2.0.
+- [ ] Phát hành GitHub Release v0.2.0.
+
+### Tổng kết giai đoạn 3
+
+| Phần | Nội dung                                   | Trạng thái |
+| ---- | ------------------------------------------ | ---------- |
+| 3.1  | Quản lý thư mục                            | Hoàn thành |
+| 3.2  | Tải tài liệu và kéo thả                    | Hoàn thành |
+| 3.3  | Hiển thị danh sách và dạng lưới            | Hoàn thành |
+| 3.4  | Tìm kiếm, lọc và sắp xếp                   | Hoàn thành |
+| 3.5  | Menu thao tác và quản lý tài liệu          | Hoàn thành |
+| 3.6  | Thùng rác và khôi phục                     | Hoàn thành |
+| 3.7  | Xem trước PDF và hình ảnh                  | Hoàn thành |
+| 3.8  | Hoàn thiện thanh bên và giao diện hệ thống | Hoàn thành |
+
+**Tiến độ giai đoạn 3: 8/8 phần (100%).**
+
+Toàn bộ chức năng frontend theo phạm vi giai đoạn 3 đã được xây dựng và kiểm thử thành công. Dự án sẵn sàng chuyển sang giai đoạn xác thực và quản lý người dùng sau khi phát hành phiên bản v0.2.0.
 
 ---
 
@@ -279,16 +406,52 @@ Tỷ lệ thành công: 100%.
 
 ## Định hướng phát triển tiếp theo
 
-Sau khi hoàn thành phiên bản v0.2.0, dự án sẽ tiếp tục triển khai:
+Sau khi hoàn thành và phát hành phiên bản v0.2.0, dự án sẽ tiếp tục triển khai các giai đoạn sau.
 
-- Xác thực và quản lý người dùng.
-- Xây dựng backend và API.
-- Thiết kế và kết nối cơ sở dữ liệu.
-- Tích hợp lưu trữ tài liệu trên đám mây.
+### Giai đoạn 4 - Xác thực và quản lý người dùng
+
+- Tích hợp Supabase Auth.
+- Xây dựng giao diện đăng nhập.
+- Quản lý tài khoản người dùng.
+- Quản lý phiên đăng nhập.
+- Hỗ trợ đăng xuất.
+- Bảo vệ các trang yêu cầu xác thực.
+- Kiểm thử chức năng xác thực người dùng.
+
+### Giai đoạn 5 - Backend và cơ sở dữ liệu
+
+- Thiết kế cơ sở dữ liệu PostgreSQL.
+- Kết nối Supabase.
+- Xây dựng API bằng Cloudflare Workers.
+- Xử lý nghiệp vụ quản lý thư mục và tài liệu.
+- Quản lý thông tin tài liệu và quyền truy cập.
+
+### Giai đoạn 6 - Lưu trữ đám mây
+
+- Tích hợp Cloudflare R2.
+- Tải tài liệu lên bộ nhớ đám mây.
+- Tải xuống và xem trước tài liệu trực tuyến.
+- Đồng bộ tài liệu giữa nhiều thiết bị.
 - Quản lý hạn mức lưu trữ.
-- Phân quyền và bảo mật tài liệu.
-- Kiểm thử tích hợp toàn hệ thống.
-- Triển khai ứng dụng trực tuyến.
+- Kết nối các chức năng frontend với backend.
+
+### Giai đoạn 7 - Kiểm thử và bảo mật
+
+- Kiểm thử tích hợp frontend và backend.
+- Kiểm thử xác thực và phân quyền.
+- Kiểm thử bảo mật tài liệu.
+- Kiểm thử giới hạn dung lượng.
+- Kiểm thử hồi quy toàn bộ hệ thống.
+- Tối ưu hiệu năng và độ ổn định.
+
+### Giai đoạn 8 - Triển khai và hoàn thiện sản phẩm
+
+- Triển khai frontend bằng Cloudflare Pages.
+- Triển khai backend bằng Cloudflare Workers.
+- Cấu hình môi trường production.
+- Kiểm tra hệ thống sau khi triển khai.
+- Hoàn thiện tài liệu hướng dẫn sử dụng.
+- Phát hành phiên bản ổn định của EduDrive.
 
 ---
 
