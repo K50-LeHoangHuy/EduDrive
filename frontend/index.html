@@ -6,6 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="EduDrive - Không gian lưu trữ và quản lý tài liệu học tập cá nhân." />
     <meta name="theme-color" content="#f7f8fa" />
+    <script>
+      (() => {
+        let mode = 'system'
+        try {
+          const saved = localStorage.getItem('edudrive-theme')
+          if (saved === 'light' || saved === 'dark') mode = saved
+        } catch {
+          // Sử dụng giao diện hệ thống nếu không đọc được tùy chọn.
+        }
+        const theme = mode === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : mode
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === 'dark' ? '#141618' : '#f7f8fa'
+      })()
+    </script>
     <title>EduDrive - Thư viện tài liệu học tập</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>

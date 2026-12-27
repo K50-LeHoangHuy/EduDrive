@@ -1,44 +1,58 @@
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 
-import { useEffect, useState } from 'react'
+const THEME_KEY = 'edudrive-theme'
+const DARK_QUERY = '(prefers-color-scheme: dark)'
+const modes = ['light', 'dark', 'system']
+
+function readThemeMode() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY)
+    if (modes.includes(saved)) return saved
+  } catch {
+    // Vẫn cho phép đổi giao diện nếu bộ nhớ trình duyệt bị chặn.
+  }
+  return 'system'
+}
+
+function subscribeSystemTheme(notify) {
+  const media = window.matchMedia(DARK_QUERY)
+  media.addEventListener('change', notify)
+  return () => media.removeEventListener('change', notify)
+}
+
+function getSystemDark() {
+  return window.matchMedia(DARK_QUERY).matches
+}
 
 export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem(
-      'edudrive-theme'
-    )
+  const [themeMode, updateThemeMode] = useState(readThemeMode)
+  const systemDark = useSyncExternalStore(subscribeSystemTheme, getSystemDark)
+  const theme = themeMode === 'system'
+    ? (systemDark ? 'dark' : 'light')
+    : themeMode
 
-    if (
-      savedTheme === 'light' ||
-      savedTheme === 'dark'
-    ) {
-      return savedTheme
-    }
-
-    return window.matchMedia(
-      '(prefers-color-scheme: dark)'
-    ).matches
-      ? 'dark'
-      : 'light'
-  })
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
-
-    localStorage.setItem(
-      'edudrive-theme',
-      theme
-    )
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#141618' : '#f7f8fa')
   }, [theme])
 
-  function toggleTheme() {
-    setTheme((current) =>
-      current === 'light' ? 'dark' : 'light'
-    )
+  useEffect(() => {
+    try {
+      localStorage.setItem(THEME_KEY, themeMode)
+    } catch {
+      // Tùy chọn vẫn có hiệu lực trong phiên hiện tại.
+    }
+  }, [themeMode])
+
+  function setThemeMode(mode) {
+    if (modes.includes(mode)) updateThemeMode(mode)
   }
 
-  return {
-    theme,
-    setTheme,
-    toggleTheme,
+  function toggleTheme() {
+    // Nút đổi nhanh luôn chọn cố định màu đối lập với giao diện hiện tại.
+    setThemeMode(theme === 'light' ? 'dark' : 'light')
   }
+
+  return { theme, themeMode, setThemeMode, toggleTheme }
 }
