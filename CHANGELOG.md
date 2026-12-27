@@ -1,4 +1,3 @@
-
 # Lịch sử phát triển EduDrive
 
 Tài liệu ghi nhận quá trình phát triển, các chức năng
@@ -103,13 +102,13 @@ Kết quả kiểm thử: 42/42 PASS.
 
 ### Tổng kết kiểm thử
 
-| Hạng mục | Kết quả |
-| --- | --- |
-| Quản lý thư mục | 14/14 PASS |
-| Tải tài liệu | 22/22 PASS |
-| Hiển thị, tìm kiếm, lọc và sắp xếp | 32/32 PASS |
-| Menu thao tác và quản lý tài liệu | 42/42 PASS |
-| **Tổng cộng** | **110/110 PASS** |
+| Hạng mục                           | Kết quả          |
+| ---------------------------------- | ---------------- |
+| Quản lý thư mục                    | 14/14 PASS       |
+| Tải tài liệu                       | 22/22 PASS       |
+| Hiển thị, tìm kiếm, lọc và sắp xếp | 32/32 PASS       |
+| Menu thao tác và quản lý tài liệu  | 42/42 PASS       |
+| **Tổng cộng**                      | **110/110 PASS** |
 
 Tỷ lệ thành công: 100%.
 
@@ -137,3 +136,21 @@ Tỷ lệ thành công: 100%.
 
 Lịch sử phát triển sẽ được cập nhật sau mỗi phiên bản
 để theo dõi tiến độ và những thay đổi của dự án.
+
+### Tính năng bổ sung
+
+- Chuyển tài liệu và thư mục vào thùng rác.
+- Khôi phục tài liệu về vị trí ban đầu.
+- Khôi phục cấu trúc thư mục nhiều cấp.
+- Xóa vĩnh viễn và làm trống thùng rác.
+- Kiểm tra trùng tên khi khôi phục.
+- Hiển thị thời gian xóa và vị trí ban đầu của tài liệu.
+
+### Kiểm thử và chất lượng
+
+- Tích hợp Vitest và React Testing Library.
+- Tích hợp Playwright để kiểm thử đầu cuối.
+- Hoàn thành 112 ca Unit Test và 59 ca E2E Test.
+- Đạt kết quả 171/171 ca kiểm thử tự động.
+- Tích hợp GitHub Actions để tự động kiểm thử và build ứng dụng.
+- Xác nhận quy trình CI hoạt động thành công trên GitHub.
